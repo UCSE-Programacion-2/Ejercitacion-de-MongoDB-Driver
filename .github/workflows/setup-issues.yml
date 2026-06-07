@@ -1,0 +1,30 @@
+name: Setup Assignment Issues
+
+on:
+  repository_dispatch:
+    types: [classroom_assignment_accepted]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: setup-issues-${{ github.repository }}
+  cancel-in-progress: true
+
+jobs:
+  create_issues:
+    name: Create Issue
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Issue - Implementar CRUD
+        uses: JasonEtco/create-an-issue@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          filename: .github/ISSUE_TEMPLATE/crud.md
+          update_existing: true
+          search_existing: all
