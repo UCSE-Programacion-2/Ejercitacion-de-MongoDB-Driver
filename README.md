@@ -36,7 +36,6 @@ Abre el archivo `server.js`. Allí encontrarás comentarios `TODO` que indican d
 2. **Endpoint `GET /equipos`**: Usa `collection.find()` para obtener todos los equipos, conviértelos a un arreglo con `toArray()` y devuélvelos con status `200`.
 3. **Endpoint `GET /equipos/buscar`**: Usa el operador de expresiones regulares (`$regex`) para buscar equipos por `tecnico` sin distinguir mayúsculas ni minúsculas. El parámetro de consulta se llamará `tecnico`.
 4. **Endpoint `GET /equipos/:id`**: Valida que el parámetro sea un `ObjectId` válido usando `ObjectId.isValid()`. Si lo es, búscalo con `collection.findOne()`.
-5. **Endpoint `POST /equipos`**: Inserta un nuevo equipo en la colección usando `collection.insertOne()`. Devuelve el equipo insertado con status `201`.
 
 ## Validación manual
 

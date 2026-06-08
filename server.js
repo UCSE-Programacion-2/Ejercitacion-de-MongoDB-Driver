@@ -69,18 +69,6 @@ app.get('/equipos/:id', async (req, res) => {
     // Tu código aquí
 });
 
-/**
- * TODO: Implementar un endpoint POST /equipos
- * 1. Debe recibir un objeto en el body con los datos del equipo (equipo, continente, grupo, tecnico, campeonatos_mundiales).
- * 2. Insertar el documento en la colección usando insertOne().
- * 3. Si la inserción es exitosa (acknowledged === true), responde con status 201 
- *    y el objeto recién insertado (o un objeto que contenga el id asignado).
- * 4. Manejar posibles errores (try/catch) con status 500.
- */
-app.post('/equipos', async (req, res) => {
-    // Tu código aquí
-});
-
 // Función para cerrar la conexión (útil para tests)
 async function closeDB() {
     await client.close();

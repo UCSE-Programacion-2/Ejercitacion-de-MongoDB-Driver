@@ -82,16 +82,4 @@ describe('Endpoints de Equipos con MongoDB', () => {
         expect(response.body.error).toBe('ID inválido');
     });
 
-    test('POST /equipos debería insertar un nuevo equipo y devolver 201', async () => {
-        const nuevoEquipo = { equipo: 'Japón', tecnico: 'Hajime Moriyasu', continente: 'Asia', campeonatos_mundiales: 0 };
-        const response = await request(app).post('/equipos').send(nuevoEquipo);
-        
-        expect(response.status).toBe(201);
-        expect(response.body).toHaveProperty('equipo', 'Japón');
-        
-        // Verificamos que realmente se insertó en la BD consultando de nuevo
-        const resDb = await request(app).get('/equipos/buscar?tecnico=hajime');
-        expect(resDb.body.length).toBe(1);
-    });
-
 });

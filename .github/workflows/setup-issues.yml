@@ -55,12 +55,3 @@ jobs:
           filename: .github/ISSUE_TEMPLATE/04-get-equipos-id.md
           update_existing: true
           search_existing: all
-
-      - name: Issue 5 - POST /equipos
-        uses: JasonEtco/create-an-issue@v2
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        with:
-          filename: .github/ISSUE_TEMPLATE/05-post-equipos.md
-          update_existing: true
-          search_existing: all

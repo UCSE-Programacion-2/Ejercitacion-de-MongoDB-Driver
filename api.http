@@ -12,15 +12,3 @@ GET {{baseUrl}}/equipos/<TU_ID>
 
 ### Obtener un equipo por ID inexistente
 GET {{baseUrl}}/equipos/66e01a1d1234567890abcdef
-
-### Crear un nuevo equipo
-POST {{baseUrl}}/equipos
-Content-Type: application/json
-
-{
-    "equipo": "Nueva Zelanda",
-    "continente": "Oceanía",
-    "grupo": "H",
-    "tecnico": "Darren Bazeley",
-    "campeonatos_mundiales": 0
-}
