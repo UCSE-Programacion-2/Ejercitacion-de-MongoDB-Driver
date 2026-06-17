@@ -1,37 +1,22 @@
 const express = require('express');
-const { MongoClient, ObjectId } = require('mongodb');
+const { ObjectId } = require('mongodb');
+const { client, connectDB, closeDB } = require('./src/mongodb');
 
 const app = express();
 
 app.use(express.json());
 
-// Configuramos el puerto y la URI de conexión a la base de datos
+// Configuramos el puerto
 const PORT = process.env.PORT || 3000;
-const MONGO_URI = process.env.MONGO_URI || 'mongodb://localhost:27017'; // Fallback local si no hay variable
-
-// Cliente de MongoDB
-const client = new MongoClient(MONGO_URI);
-
-let db;
-let collection;
 
 /**
- * TODO: Inicializar la conexión a MongoDB
- * 1. Utiliza client.connect() para conectarte al motor de base de datos.
- * 2. Asigna a la variable 'db' la base de datos llamada 'MundialDB'.
- * 3. Asigna a la variable 'collection' la colección llamada 'equipos'.
- * Opcional: Imprime por consola que te has conectado correctamente.
+ * TODO: Middleware para inyectar la base de datos
+ * 1. Agrega un middleware (app.use) que reciba (req, res, next).
+ * 2. Asigna la base de datos 'MundialDB' a req.db usando client.db().
+ * 3. Asigna la colección 'equipos' a req.collection usando req.db.collection().
+ * 4. Llama a next().
  */
-async function connectDB() {
-    try {
-        // Tu código aquí
-        
-    } catch (error) {
-        console.error("Error al conectar a MongoDB:", error);
-    }
-}
-
-connectDB();
+// Tu código aquí
 
 /**
  * TODO: Implementar un endpoint GET /equipos
@@ -69,17 +54,16 @@ app.get('/equipos/:id', async (req, res) => {
     // Tu código aquí
 });
 
-// Función para cerrar la conexión (útil para tests)
-async function closeDB() {
-    await client.close();
-}
+
 
 // Iniciar el servidor solo si este archivo se ejecuta directamente
 if (require.main === module) {
-    app.listen(PORT, () => {
-        console.log(`Servidor escuchando en http://localhost:${PORT}`);
+    connectDB().then(() => {
+        app.listen(PORT, () => {
+            console.log(`Servidor escuchando en http://localhost:${PORT}`);
+        });
     });
 }
 
-// Exportamos 'app' y 'closeDB' para poder hacer testing
-module.exports = { app, closeDB, client };
+// Exportamos 'app', 'closeDB', 'client' y 'connectDB' para poder hacer testing
+module.exports = { app, closeDB, client, connectDB };

@@ -1,6 +1,6 @@
 const request = require('supertest');
 const { MongoMemoryServer } = require('mongodb-memory-server');
-const { app, closeDB, client } = require('../server');
+let app, closeDB, client;
 
 jest.setTimeout(60000); // Dar tiempo para descargar los binarios de MongoDB en memoria la primera vez
 
@@ -11,14 +11,17 @@ beforeAll(async () => {
     mongoServer = await MongoMemoryServer.create();
     const mongoUri = mongoServer.getUri();
     
-    // Conectamos manualmente el client exportado al servidor en memoria
-    await client.close(); // Cerramos cualquier conexión del require
-    
     process.env.MONGO_URI = mongoUri;
     process.env.PORT = 0; // random port para evitar colisiones
     
-    // Volvemos a conectar el cliente a este URI específico
-    await client.connect(mongoUri);
+    // Cargar el servidor DESPUÉS de configurar la URI de memoria para que use el entorno correcto
+    const server = require('../server');
+    app = server.app;
+    closeDB = server.closeDB;
+    client = server.client;
+
+    // Ejecutar connectDB manualmente para inicializar las variables globales db y collection en server.js
+    await server.connectDB();
     
     const db = client.db('MundialDB');
     const collection = db.collection('equipos');
